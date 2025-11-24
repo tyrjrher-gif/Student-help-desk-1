@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Help Desk Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Student Help Desk Portal</h1>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <h2>Submit a Ticket</h2>
+      <form id="ticketForm">
+        <label>
+          Name
+          <input type="text" id="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="email" required />
+        </label>
+        <label>
+          Subject
+          <input type="text" id="subject" required />
+        </label>
+        <label>
+          Description
+          <textarea id="description" rows="5" required></textarea>
+        </label>
+        <label>
+          Priority
+          <select id="priority">
+            <option value="Low">Low</option>
+            <option value="Normal" selected>Normal</option>
+            <option value="High">High</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Submit Ticket</button>
+          <button type="button" id="clearBtn">Clear All</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="right">
+      <div class="controls">
+        <input type="text" id="search" placeholder="Search by name or subject..." />
+        <select id="filterStatus">
+          <option value="All">All</option>
+          <option value="Open">Open</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <select id="filterPriority">
+          <option value="All">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Normal">Normal</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <h2>Tickets</h2>
+      <div id="ticketsList" class="tickets-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Local demo • Data stored in this browser only.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

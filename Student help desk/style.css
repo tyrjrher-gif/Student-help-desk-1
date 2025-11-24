@@ -1,0 +1,100 @@
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0b5fff;
+  --danger:#ef4444;
+  --success:#10b981;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Arial;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+}
+
+.topbar{
+  background:linear-gradient(90deg,#0b5fff,#6c8cff);
+  color:white;
+  padding:16px 24px;
+}
+.topbar h1{margin:0;font-size:20px}
+
+.container{
+  display:flex;
+  gap:20px;
+  padding:20px;
+  max-width:1100px;
+  margin:18px auto;
+}
+
+.left, .right{
+  background:var(--card);
+  padding:16px;
+  border-radius:8px;
+  box-shadow:0 4px 10px rgba(15,23,42,0.06);
+}
+
+.left{flex:0 0 380px}
+.right{flex:1; min-width:300px}
+
+label{display:block;margin-bottom:10px;font-size:13px;color:var(--muted)}
+input[type="text"], input[type="email"], textarea, select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #e6e9ef;
+  border-radius:6px;
+  margin-top:6px;
+  font-size:14px;
+}
+
+.form-actions{display:flex;gap:10px;margin-top:10px}
+button{
+  padding:10px 14px;
+  border-radius:8px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+}
+button[type="submit"]{background:var(--accent);color:white}
+#clearBtn{background:#efefef}
+
+.controls{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.controls input{flex:1}
+.controls select{width:150px;padding:8px}
+
+.tickets-list{display:flex;flex-direction:column;gap:10px}
+.ticket{
+  border:1px solid #eef2ff;
+  padding:12px;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  background:linear-gradient(180deg, #fff, #fbfdff);
+}
+.ticket .meta{font-size:13px;color:var(--muted)}
+.ticket h3{margin:0 0 6px 0;font-size:15px}
+.badge{padding:6px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.badge.open{background:#fff7ed;color:#92400e;border:1px solid #ffedd5}
+.badge.resolved{background:#ecfccb;color:#365314;border:1px solid #d9f99d}
+
+.ticket .actions{display:flex;flex-direction:column;gap:6px}
+.small-btn{padding:6px 8px;border-radius:6px;border:0;cursor:pointer;font-size:13px}
+.small-btn.resolve{background:var(--success);color:white}
+.small-btn.delete{background:var(--danger);color:white}
+
+.footer{max-width:1100px;margin:12px auto;color:var(--muted);text-align:center}
+@media(max-width:860px){
+  .container{flex-direction:column;padding:12px}
+  .left{flex:unset}
+}
